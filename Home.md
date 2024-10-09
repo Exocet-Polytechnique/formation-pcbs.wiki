@@ -20,13 +20,13 @@ module contenant les mêmes pièces cette année.
 
 Les instructions sont divisées en 4 parties, chacune dans son fichier `markdown` à l'intérieur du
 dossier `instructions`:
-1. [Introduction](0.-Introduction.md)
-2. [Schéma et symboles](1.-Schema.md)
-3. [Placement et routage](2.-Placement.md)
-4. [Impression](3.-Impression.md)
+1. [Introduction](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/0.-Introduction)
+2. [Schéma et symboles](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/1.-Schema)
+3. [Placement et routage](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/2.-Placement)
+4. [Impression](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/3.-Impression)
 
-Finalement, un fichier [`Vocabulaire.md`](Vocabulaire.md) contient une liste de termes
+Finalement, un fichier [`Vocabulaire.md`](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/Vocabulaire) contient une liste de termes
 liés à la conception de circuits imprimés et leur définition.
 
 Vous pouvez dès maintenant commencer par la première partie
-d'[**Introduction**](0.-Introduction.md) qui présente le projet avec plus de détails.
+d'[**Introduction**](https://github.com/Exocet-Polytechnique/formation-pcbs/wiki/0.-Introduction) qui présente le projet avec plus de détails.
