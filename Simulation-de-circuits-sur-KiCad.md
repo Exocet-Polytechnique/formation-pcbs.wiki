@@ -6,11 +6,11 @@ Cette page du wiki ne présente pas des instructions à suivre, mais est plutôt
 
 Pour ouvrir l'onglet de simulation, il suffit d'aller dans le menu `Inspect -> Simulator` lorsqu'on se retrouve dans l'éditeur de schémas:
 
-<img width="555" height="224" alt="image" src="https://github.com/user-attachments/assets/9bfc9eb8-fd86-46d8-8af8-50e13e21f527" />
+<img alt="Menu pour ouvrir la fenêtre de simulation" src="https://github.com/user-attachments/assets/9bfc9eb8-fd86-46d8-8af8-50e13e21f527" />
 
 La fenêtre du simulateur qui s'ouvre ressemble alors à ceci:
 
-<img width="1152" height="732" alt="image" src="https://github.com/user-attachments/assets/5de716b9-73e1-44e3-996b-e301ddacb55c" />
+<img alt="Fenêtre de simulation vide" src="https://github.com/user-attachments/assets/5de716b9-73e1-44e3-996b-e301ddacb55c" />
 
 Cette fenêtre sera expliquée en plus de détails dans la section **Fenêtre de simulation**.
 
@@ -19,6 +19,25 @@ Il est possible de réaliser des simulations de signaux numériques avec le logi
 > :warning: KiCad demeure un logiciel *open source* maintenu en grande partie par des bénévoles (bien qu'il est possible de faire des dons pour les aider!). Ainsi, il est possible que le simulateur plante (bien que ça ne me soit pas arrivé très souvent) ou ne fonctionne pas tel qu'attendu. Je vais mentionner certains bugs connus à travers ce guide, mais il se peut que vous en trouviez d'autre. Si c'est le cas, soyez patient et essayez de comprendre quelles actions font planter le logiciel. Il se peut que vous puissiez réaliser votre simulation en procédant différement. Vous pouvez aussi [reporter des bugs](https://www.kicad.org/help/report-an-issue/) directement sur le site de KiCad!
 
 # Schéma et modèles
+
+## Modèles de base
+Tel que mentionné plus haut, KiCad vient avec des symboles qui possèdent des modèles de base. Ces derniers sont accessible dans la section `Simulation_SPICE`, accessible dans la liste de sélection d'un symbole. La section `Device` contient aussi quelques composants passifs tels qu'un modèle de résistance, de condensateur et d'inductance (les mêmes symboles qu'on utilise habituellement dans nos schémas). Voici donc une courte liste des principaux composants qui viennent avec un modèle par défaut dans KiCad (ainsi que leur section):
+- `Device/R`: résistance
+- `Device/C`: condensateur
+- `Device/L`: bobine
+- `Simulation_SPICE/0`: potentiel de référence (0V) pour la simulation. Il doit être présent dans votre circuit!
+- `Simulation_SPICE/D`: modèle de base de diode
+- `Simulation_SPICE/NPN` et `Simulation_SPICE/PNP`: modèles de base pour transistors BJT
+- `Simulation_SPICE/OPAMP`: modèle d'ampli op de base (presque idéal)
+- `Simulation_SPICE/IDC` et `Simulation_SPICE/VDC`: sources de courant ou tension continues
+- `Simulation_SPICE/IPULSE` et `Simulation_SPICE/VPULSE`: sources de courant ou tension pour générer des signaux pwm ou ondes carrées (avec  un *rise time* et un *fall time* configurables)
+- `Simulation_SPICE/ISIN` et `Simulation_SPICE/VSIN`: sources de courant ou tenssion sinusoïdales
+- `Simulation_SPICE/NMOS` et `Simulation_SPICE/PMOS`: modèles de base de MOSFETs de type N et P
+- `Simulation_SPICE/VOLTMETER_DIFF`: utile pour mesurer la tension entre deux point si aucun des deux n'est au potentiel de référence
+
+Bien sûr il en existe plusieurs autre que vous pouvez utiliser, j'ai simplement décrit ici les composants utilisés plus fréquemment. En résumé, ces modèles viennent déjà avec leur modèles de simulation et il est donc possible de les utiliser sans configuration supplémentaire pour réaliser une simulation.
+
+Commençons donc par un circuit simple avec quelques composants de la liste ci-haut. Il s'agit d'un circuit qui permet de garder la pin nRESET du [MCP2515](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP2515-Family-Data-Sheet-DS20001801K.pdf) (section 9.0) en dessous de 0.15 * 3.3V (tableau 13-1) pendant 2 us lorsque le PCB est alimenté.
 
 TODO:
 - Modèles de base (ex. 1 circuit rectificateur) + tension de référence + liste des symboles les plus courants pour simulation
