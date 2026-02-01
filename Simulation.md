@@ -37,13 +37,43 @@ Tel que mentionné plus haut, KiCad vient avec des symboles qui possèdent des m
 
 Bien sûr il en existe plusieurs autre que vous pouvez utiliser, j'ai simplement décrit ici les composants utilisés plus fréquemment. En résumé, ces modèles viennent déjà avec leur modèles de simulation et il est donc possible de les utiliser sans configuration supplémentaire pour réaliser une simulation.
 
-Commençons donc par un circuit simple avec quelques composants de la liste ci-haut. Il s'agit d'un circuit qui permet de garder la pin nRESET du [MCP2515](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP2515-Family-Data-Sheet-DS20001801K.pdf) (section 9.0) en dessous de 0.15 * 3.3V (tableau 13-1) pendant 2 us lorsque le PCB est alimenté.
+Commençons donc par un circuit simple avec quelques composants de la liste ci-haut. Il s'agit d'un circuit qui permet de garder la pin nRESET du [MCP2515](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP2515-Family-Data-Sheet-DS20001801K.pdf) (section 9.0) en dessous de 0.15 * 3.3V (tableau 13-1) pendant 2 us lorsque le PCB est alimenté. Vous pouvez donc reproduire le circuit suivant:
+
+<img alt="first circuit for simulation" src="https://github.com/user-attachments/assets/3eafe138-197a-446f-a0eb-de121d46bbd5" />
+
+Ce circuit est composé d'une source `VPULSE` et d'une diode `D` de la section `Simulation_SPICE` ainsi que d'une résistance `R` et d'un condensateur `C` de la section `Device`. Pour configurer la source, vous pouvez double-cliquer sur le texte mauve qui l'accompagne et changer les valeurs pour obtenir les mêmes paramètres que sur la capture:
+- `y1` et `y2`: valeurs min et max (on veut aller de 0 à 3.3V dans notre cas)
+- `td`: délai supplémentaire avant la première pulsion; ici on le laisse à la valeur par défaut, mais on pourrait aussi bien mettre 0
+- `tr` et `tf`: le temps de montée (*rise time*) et temps de descente (*fall time*) déterminent la durée des transitions de `y1` à `y2`. Encore une fois, on les laissera à leur valeur par défaut ici
+- `tw` et `per`: `per` représente la période du signal (la durée total d'un cycle) et `tw` représente la durée durant laquelle le signal est à `y2` sur la période (doit donc être plus petit ou égal à `per`)
+
+Les valeurs `y1` et `y2` sont en volts et toutes les autres en secondes. Pour la résistance et le condensateur, il suffit simplement de changer leur valeur. Pour ce faire, on peut appuyer sur la touche `V` lorsqu'un des composants est sélectionné ou double-cliquer pour ouvrir les paramètres du symbole et changer `Value` à la valeur désirée. Pour la diode, rien n'a été changé. N'oubliez pas de mettre la tension de référence (utilisez le symbole `0` dans la section `Simulation_SPICE` et non le symbole `GND` qu'on utilise habituellement), sinon la simulation risque de ne pas fonctionner et de laisser un message d'erreur difficile à comprendre.
+
+Comme vous le verrez à travers les exemples, il n'est pas nécessaire de mettre les unitées; seulement les préfixes sont nécessaires:
+- `Meg`: méga-*unité* (10^6)
+- `k`: kilo-*unité* (10^3)
+- *sans préfixe*: *unité* (10^0)
+- `m`: milli-*unité* (10^-3)
+- `u`: micro-*unité* (10^-6)
+- `n`: nano-*unité* (10^-9)
+- `p`: pico-*unité* (10^-12)
+- `f`: femto-*unité* (10^-15)
+
+Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Introduction** de la section **Fenêtre de simulation** pour réaliser votre première simulation avec ce circuit.
+
+## Instructions avec l'outil texte
+
+Il est possible d'ajouter des instructions (directives) `SPICE` directement dans votre schéma. Pour ce faire, il vous suffit d'utiliser l'outil de texte (touche `T` ou le symbole **T** dans le menu de droite) et d'écrire votre instruction à quelque part dans votre schéma. Les instructions commencent par un point (`.`). Par exemple, considérons le circuit de décalage DC suivant:
+
+
+
+Pour davantages d'informations sur les directives disponibles, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
 
 TODO:
 - Modèles de base (ex. 1 circuit rectificateur) + tension de référence + liste des symboles les plus courants pour simulation
 - Ajout d'instructions `spice` avec l'outil texte (ex. avec l'instruction `.meas`)
 - Ajout de modèles de pièces et fenêtre de configuration des modèles (/!\ direction des résistances, numéros de pins pour modèles importés
-- Organisation du schéma pour la simulation (*exclude from simulation*, pages, etc.)
+- Organisation du schéma pour la simulation (*exclude from simulation* + incluant pour texte, pages, noms de signaux, etc.)
 
 # Fenêtre de simulation
 
@@ -55,7 +85,7 @@ TODO:
 
 # Détails techniques
 
-KiCad utilise un logiciel de simulation open source nommé [`ngspice`](https://ngspice.sourceforge.io/index.html). Pour des usages plus spécifiques de cet outil, vous pouvez vous référer directement à sa documentation. Ainsi, il est possible d'utiliser KiCad pour générer un Netlist SPICE que vous pouvez ensuite modifier et rouler directement avec `ngspice`.
+KiCad utilise un logiciel de simulation open source nommé [`ngspice`](https://ngspice.sourceforge.io/index.html). Pour des usages plus spécifiques de cet outil, vous pouvez vous référer directement à sa documentation (voir section **Ressources utiles**). Ainsi, il est possible d'utiliser KiCad pour générer un Netlist SPICE que vous pouvez ensuite modifier et rouler directement avec `ngspice`.
 
 `ngspice` est compatible avec une bonne partie des fonctionnalités de simulateur propriétaires tels que LTSpice. Par contre, il est possible que certains modèles ne soient pas compatibles ou que certaines commandes ne soient pas disponible. Malheureusement, les erreurs affichées par `ngspice` sont parfois difficile à comprendre et, sans bonne connaissance de ce logiciel, il est parfois nécessaire d'utiliser des outils tels que LTSpice pour des simulations avec des modèles non compatibles.
 
