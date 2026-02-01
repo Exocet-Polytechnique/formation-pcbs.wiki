@@ -6,11 +6,15 @@ Cette page du wiki ne présente pas des instructions à suivre, mais est plutôt
 
 Pour ouvrir l'onglet de simulation, il suffit d'aller dans le menu `Inspect -> Simulator` lorsqu'on se retrouve dans l'éditeur de schémas:
 
+<p align="center">
 <img alt="Menu pour ouvrir la fenêtre de simulation" src="https://github.com/user-attachments/assets/9bfc9eb8-fd86-46d8-8af8-50e13e21f527" />
+</p>
 
 La fenêtre du simulateur qui s'ouvre ressemble alors à ceci:
 
+<p align="center">
 <img alt="Fenêtre de simulation vide" src="https://github.com/user-attachments/assets/5de716b9-73e1-44e3-996b-e301ddacb55c" />
+</p>
 
 Cette fenêtre sera expliquée en plus de détails dans la section **Fenêtre de simulation**.
 
@@ -39,7 +43,9 @@ Bien sûr il en existe plusieurs autre que vous pouvez utiliser, j'ai simplement
 
 Commençons donc par un circuit simple avec quelques composants de la liste ci-haut. Il s'agit d'un circuit qui permet de garder la pin nRESET du [MCP2515](https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/MCP2515-Family-Data-Sheet-DS20001801K.pdf) (section 9.0) en dessous de 0.15 * 3.3V (tableau 13-1) pendant 2 us lorsque le PCB est alimenté. Vous pouvez donc reproduire le circuit suivant:
 
-<img alt="first circuit for simulation" src="https://github.com/user-attachments/assets/3eafe138-197a-446f-a0eb-de121d46bbd5" />
+<p align="center">
+<img alt="Filtre RC pour simulation" src="https://github.com/user-attachments/assets/3eafe138-197a-446f-a0eb-de121d46bbd5" />
+</p>
 
 Ce circuit est composé d'une source `VPULSE` et d'une diode `D` de la section `Simulation_SPICE` ainsi que d'une résistance `R` et d'un condensateur `C` de la section `Device`. Pour configurer la source, vous pouvez double-cliquer sur le texte mauve qui l'accompagne et changer les valeurs pour obtenir les mêmes paramètres que sur la capture:
 - `y1` et `y2`: valeurs min et max (on veut aller de 0 à 3.3V dans notre cas)
@@ -65,20 +71,88 @@ Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Int
 
 Il est possible d'ajouter des instructions (directives) `SPICE` directement dans votre schéma. Pour ce faire, il vous suffit d'utiliser l'outil de texte (touche `T` ou le symbole **T** dans le menu de droite) et d'écrire votre instruction à quelque part dans votre schéma. Les instructions commencent par un point (`.`). Par exemple, considérons le circuit de décalage DC suivant:
 
+<p align="center">
+<img alt="Circuit de décalage DC pour simulation" src="https://github.com/user-attachments/assets/04c027d6-e84e-45a4-a105-a87177978a1c" />
+</p>
 
+Nous avons une source de tension sinusoïdale avec les paramètres suivants (j'ai gardé les paramètres par défaut):
+- `dc`: décalage dc (nul dans notre cas)
+- `ampl`: amplitude du signal sinusoïdal
+- `freq`: fréquence du signal
+- `ac`: amplitude à utiliser pour les simulation AC lorsque cette source devient une source petit signal
 
-Pour davantages d'informations sur les directives disponibles, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
+Ainsi, l'équation de la source `VSIN` est donnée par:
 
-TODO:
-- Modèles de base (ex. 1 circuit rectificateur) + tension de référence + liste des symboles les plus courants pour simulation
-- Ajout d'instructions `spice` avec l'outil texte (ex. avec l'instruction `.meas`)
-- Ajout de modèles de pièces et fenêtre de configuration des modèles (/!\ direction des résistances, numéros de pins pour modèles importés
-- Organisation du schéma pour la simulation (*exclude from simulation* + incluant pour texte, pages, noms de signaux, etc.)
+$$
+\text{dc} + \text{ampl}\cdot\sin(2\pi\cdot\text{freq}\cdot t)
+$$
+
+La source de tension `V3` est une source `VDC` dont la valeur a été changée à 15 (avec la touche `V` ou le champs `Value` des paramètres du symbole). Pour le condensateur C4, le symbole d'un condensateur polarisé (symbole européen ici) a été utilisé, mais ne change rien au modèle de simulation.
+
+J'ai ajouté un *label* `Vout` pour identifier la sortie plus facilement. Pour ce faire, il suffit de créer un label régulier (touche `L` ou bouton *Place Net Labels* à droite). Nous verrons en plus de détails l'utilisation des labels plus loin.
+
+Finalement, deux directives spices on été ajoutées:
+- `.ic v(/Vout)=2`: cette instruction permet d'imposer une valeur initial au signal `Vout` (identifié par le label) de 2 volts. Il est possible d'enchaîner plusieurs conditions initiales dans une même instruction `.ic`
+- `.meas tran meas1 pp v(/Vout) from=70m`: cette directive demande au simulateur de mesurer la tension *peak-to-peak* du signal `Vout` à partir de 70 ms. Le résultat sera appelé `meas1` et sera disponible dans la console de simulation (voir plus bas). Bien sûr, il existe plusieurs autres types de mesures possibles.
+
+Pour davantages d'informations sur les directives disponibles et leurs paramètres, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
+
+Le résultat de la simulation de ce circuit est présenté dans la sous-section d'**Introduction** de la section **Fenêtre de simulation plus bas**.
+
+## Importation de modèles et paramètres
+
+Il est évident que KiCad ne peut pas offrir les modèles SPICE de toutes les pièces disponibles sur le marché. Ainsi, il est parfois nécessaire d'importer des modèles du manufacturier dans KiCad. Malheureusement, les manufacturiers ne fournissent pas toujours des modèles avec leurs composants et, même si disponibles, ces derniers ne sont pas toujours compatibles avec l'outil de simulation de KiCad. Toutefois, utiliser ces modèles permet d'avoir une simulation plus proche de la réalité.
+
+Pour cet exemple, nous allons utiliser le modèle du MOSFET IRFB4321 de Infineon: https://www.infineon.com/part/IRFB4321. Le modèle est disponible dans la section **Simulation models** de **Design resources** plus bas. Assurez-vous de prendre le fichier *Spice Model* dont l'extension devrait être `.spi`. Une fois le fichier téléchargé, vous pouvez aller dans KiCad, placer un symbole `NMOS` (de la section `Simulation_SPICE`), ouvrir ses paramètres (double-clic), puis cliquer sur le bouton **Simulation Model...** en bas à droite. Une fois cette nouvelle fenêtre ouverte, vous pouvez importer le modèle en cliquant sur **SPICE model from file**, puis sur le bouton en forme de dossier pour ouvrir votre navigateur de fichier. Une fois le fichier sélectionné, vous devez ensuite choisir le modèle à utiliser provenant de ce fichier (ces derniers peuvent contenir plus d'un modèle à la fois). Dans notre cas, nous allons utiliser le modèle `irfb4321pbf`:
+
+<p align="center">
+<img alt="Éditeur de modèle de simulation pour importer un modèle externe" src="https://github.com/user-attachments/assets/1ecf5a2a-bf65-4681-be17-5cdbcd027a17" />
+</p>
+
+> **Note**: les modèles SPICE sont définis par les instructions `.SUBCKT` et `.MODEL`. Si l'on vous fourni ce type d'instruction en format texte, vous pouvez simplement les copier dans un fichier `.txt` (rappel: il peut y en avoir plusieurs dans le même). Il vous suffit ensuite d'importer ce fichier dans KiCad.
+
+:warning: **Attention**: dans certains cas, il peut être nécessaire de réassigner les numéros de pin entre le symbole et le modèle utilisé. Par exemple, certains modèles importés utilisent la pin 1 pour la grille d'un MOSFET, alors que cette dernière est plutôt assignée à la pin 2 du symbole. Pour ce faire, vous pouvez aller dans l'ongler **Pin Assignments** de l'éditeur de modèle de simulation. Vous verrez alors un tableau avec deux colonnes (*Symbol Pin* et *Model Pin*) qui vous permettent d'assigner correctement les pins du modèle. Celles-ce devrait être décrite dans les commentaires du modèle dont le code se retrouve juste en dessous, dans la section **Reference**. **Il y a un bug avec KiCad qui fait en sorte que l'onglet *Pin Assignments* n'apparaît pas correctement juste après avoir changé le modèle. Il faut cliquer sur *Ok*, puis ré-ouvrir la fenêtre d'éditeur de symbole pour qu'il se mette à jour.**. Dans le cas de notre MOSFET, les pins sont correctement assignées par défaut. Voici tout de même à quoi ressemble la fenêtre **Pin Assignments**, avec le commentaire sur les numéros de pin du modèle encadré comme exemple:
+
+<p align="center">
+<img alt="Fenêtre d'assignation de pins" src="https://github.com/user-attachments/assets/51ab08b1-dd45-4129-b171-3becba7c722c" />
+</p>
+
+Si les noms de pins ne sont pas affichés pour le symbole, vous pouvez cocher l'option **Show pin numbers** en bas à gauche des propriétés du symbole afin d'afficher ces numéros sur le schéma.
+
+Il est aussi possible d'importer un modèle de simulation sur un symbole que vous avez vous-même créé (et cela peut-être nécessaire pour certaines pièces plus spécifiques telles que des gate drivers). À ce moment, il faudra porter une attention particulière à l'assignation des numéros de pin.
+
+Vous aurez peut-être remarqué qu'il existe aussi une section **Build-in SPICE model** dans l'éditeur de modèle de simulation. Dans la majorité des cas, KiCad vous permet de changer les paramètres les plus importants directement dans les *Fields* `Sym.Param` ou `Value` des propriété d'un symbole. Il n'est donc pas nécessaire de modifier les paramètres des modèles par défaut, à moins de bien comprendre comment ils fonctionnent.
+
+Passons maintenant à un petit exemple de simulation avec le transistor que nous avons configuré. Voici le circuit que vous pouvez reproduire:
+
+<p align="center">
+<img alt="Circuit avec MOSFET IRFB4321 pour simulation" src="https://github.com/user-attachments/assets/d6df3a5d-f913-4358-a5cd-f5656941cdd1" />
+</p>
+
+Les paramètres de la source `V2` sont cachés (voir section suivante), mais sont les suivants: `y1=0 y2=10 td=2n tr=2n tf=2n tw=1m per=2m`. Cette dernière prend essentiellement le rôle d'un *gate driver* dans cette simulation.
+
+> **TODO**: ajouter un exemple avec un load de puissance constante.
+
+## Organisation du schéma
+
+Afin de bien organiser vos schémas pour simulation, voici quelques conseils généraux qui pourront vous être utiles.
+
+### 1. Noms de signaux
+
+TODO: Net/labels/signaux
+
+### 2. Séparation en plusieurs pages
+
+### 3. L'option `Exclude from simulation`
+
+### 4. Cacher des paramètres
+
+TODO: Organisation du schéma pour la simulation (*exclude from simulation* + incluant pour texte, pages, noms de signaux, cacher des paramètres, etc.)
 
 # Fenêtre de simulation
 
 TODO:
-- Introduction à la fenêtre de simulation: barre d'outils, plot, console, signaux, curseurs, mesures
+- Introduction à la fenêtre de simulation: barre d'outils, plot, console, signaux, curseurs, mesures, pour le courant: indiquer que le sens des composants (i.e. résistance) est important
 - Types de simulation (et problèmes avec la simulation de FFT)
 - Valeurs *tuned*, signaux définis par l'utilisateur, probe, netlist SPICE
 - Sauvegarder les notebooks (et problèmes avec nom de fichier, mesures qui ne disparaîssent pas), export en PNG ou CSV
