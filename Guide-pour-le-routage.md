@@ -1,0 +1,63 @@
+Cette page présente une liste de choses à prendre en compte lors du routage d'un PCB. Malheureusement, le routage du PCB est une tâche assez longue et parfois répétitive. Pour être le plus efficace possible, on vous conseille donc de bien lire cette page, prendre des notes et la consulter fréquement, pour vous éviter de devoir re-router certaines parties de votre PCB. Il n'y a pas d'ordre précis pour les sections de ce guide.
+
+# Organisation du PCB
+
+Une fois le PCB imprimé, il est important de pouvoir facilement retrouver les composants et les différentes parties du circuit. Lorsque vous placer les éléments sur le circuit, n'hésitez pas à leur laisser de l'espace et de les grouper d'une manière similaire au schéma. Pour que le PCB soit plus facile à débugger, il est crucial que les références de chaque composant (ex. `R13`, `J2`, `U3`) soient à côté de ces derniers pour pouvoir facilement les repérer et faire l'association avec le schéma.
+
+Avec la place supplémentaire, vous pourrez aussi encadrer et décrire les différentes parties du circuit sur le Silkscreen, comme Guillaume a fait sur un précédent PCB:
+
+<p align="center">
+<img alt="Utilisation du Silkscreen" src="https://github.com/user-attachments/assets/f7e80b11-3cff-4c24-80fd-ea0075fc0b82" />
+</p>
+
+Comme vous pouvez le voir, toutes les références sont présentes, les composants sont groupés et ces groupes sont étiquetés afin qu'ils soit plus facile de retrouver les différents composants en cas de problème.
+
+> **En résumé**: utilisez le silkscreen et n'hésitez pas à agrandir le PCB au besoin!
+
+# Angles des traces
+
+Bien qu'il y ait souvent des débats sur le sujet, le courant d'électrons agit *un peu* comme un courant d'eau: les virages serrés ralentissent le flux. Ainsi, il est recommandé de toujours router ses traces avec des angles d'au plus 45 degrés. Ainsi pour faire passer une trace vertical à l'horizontale, vous pouvez faire deux plus petits virages moins serrés à un angle de 45 degrés chacun.
+
+Il existe aussi des plugins KiCad permettant de faire des traces courbes, mais nous ne devrions pas avoir besoin de les utiliser pour Exocet.
+
+> **En résumé**: évitez de router des traces avec des angles de 90 degrés
+
+# Taille des traces
+
+Certaines traces, en particulier au niveau de l'alimentation, verrons passer plus de courant que d'autres. Il est donc parfois nécessaire d'augmenter leur taille par rapport à la taille par défaut utilisée par KiCad. Pour connaître l'épaisseur nécessaire d'une trace, vous pouvez ouvrir les **Calculator Tools** qui viennent avec KiCad (accessibles depuis le menu de projet):
+
+<p align="center">
+<img alt="Bouton 'calculator tools'" src="https://github.com/user-attachments/assets/56fd0568-d8e9-4f8b-8d29-f32b7f494573" />
+</p>
+
+Vous pouvez ensuite vous rendre à la section **Track Width** et entrer les données pour votre trace:
+
+<p align="center">
+<img alt="Calculatrice d'epaisseur de trace" src="https://github.com/user-attachments/assets/4d79e213-a141-48fe-b7a1-544d65d5bf65" />
+</p>
+
+Dans la section *Parameters* (en jaune), vous pouvez indiquer:
+- Le courant nominal qui va passer à travers votre trace
+- L'augmentation maximale de la température que vous pouvez tolérer; 10 degrés est très raisonnable dans notre cas
+- La longueur de votre trace: inscrivez ici une approximation de la longueur prévue
+
+Comme nos PCB ne comportent que deux couches, ces denières sont automatiquement externes. Vous n'avez donc qu'à vous soucier de la section *External Layer Tracks* et, plus précisément, du *Track thickness* (en vert) qui sera toujours de 1 oz/ft² (d'après le manufacturier de PCB). La valeur de l'épaisseur nécessaire apparaît alors dans le champ **Track Width** juste au-dessus, avec son unité.
+
+Une fois la largeur de la trace calclulée, vous pouvez retourner dans l'éditeur de PCB. Il y a alors plusieurs manières de changer l'épaisseur d'une trace:
+- En appuyant sur `Q` pendant que vous routez une trace. Un menu apparaîtera alors, vous permettant de changer l'épaisseur des traces que vous placerez par la suite. La valeur par défaut est de 0.2 mm
+- Une fois la trace placée, vous pouvez double-cliquer dessus et ajuster son épaisseur dans la fenêtre de paramètres de la trace qui s'ouvre
+- **Option recommandée**: vous pouvez aller dans les paramètres de votre PCB (bouton vert et rouge **Board Setup...** en haut à gauche), puis dans la section **Pre-defined Sizes** et ajouter une liste de dimensions dans la section **Width** (voir capture d'écran; il n'est pas nécessaire d'ajouter l'épaisseur par défaut de KiCad). Dans l'éditeur de PCB, vous serez maintenant en mesure de changer entres les différentes épaisseures configurées en appuyant sur `W` ou `Shift+W`.
+
+<p align="center">
+<img alt="Options du PCB pour l'épaisseur des traces par défaut" src="https://github.com/user-attachments/assets/477d483c-bca7-4fb7-bb78-1822f9f8f725" />
+</p>
+
+Bien sûr, cette considération ne s'applique pas vraiment aux *nets* qui sont sur un *plane* (généralement `GND` et `+3.3V`), à moins de travailler avec des courants très élevés ( > 10A). Ces deniers peuvent être considérés commes des traces d'une largeur très grande voir infinie.
+
+> **En résumé**: faites attention à la taille des traces est des composants là où vous savez qu'il y aura un courant considérable.
+
+# Signaux différentiels
+
+# Contraintes du manufacturier
+
+# DRC
