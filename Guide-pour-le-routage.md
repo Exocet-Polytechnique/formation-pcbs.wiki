@@ -56,7 +56,34 @@ Bien sûr, cette considération ne s'applique pas vraiment aux *nets* qui sont s
 
 > **En résumé**: faites attention à la taille des traces est des composants là où vous savez qu'il y aura un courant considérable.
 
-# Signaux différentiels
+# Signaux différentiels et/ou synchrones
+
+Certains protocoles utilisent des signaux en mode différentiel. C'est à dire qu'au lieu d'utiliser un fil pour le signal et une référence (GND) représentant 0V, les deux fils transportent le même signal, mais en polarité inversée. Cela permet de réduire l'effet d'interférences externes, tant que les deux fils restent suffisament proche pour qu'ils soient affectées de la même manière par des effets parasites externes. Voici quelques exemples de protocoles en mode différentiel:
+- RS-485
+- USB
+- CAN
+
+Dans le cas ou le nom de vos deux *nets* (pour chaque signal de la paire) terminent par "N"/"P" ou "+"/"-", vous pouvez utiliser l'outil **Route Differential Pair** de KiCad. Ce dernier est accessible en restant appuyé sur le bouton **Route Single Track** ou en appuyant sur la touche `6` de votre clavier. Malheureusement cet outil n'est pas disponible pour l'instant pour les signaux qui ne suivent pas cette nomenclature (par exemple `CAN_H`/`CAN_L` dans notre cas). Il faut alors manuellement placer les traces et s'assurer de leur symmétrie. Voici un exemple avec les signaux `CAN_H`/`CAN_L` du template:
+
+<p align="center">
+<img alt="Exemple de routage de signaux différentiels" src="https://github.com/user-attachments/assets/db2cd24f-4d86-444f-a56b-f22491ec1ad2" />
+</p>
+
+Ici, j'ai encadré en vert deux endroits où nous avons dû s'assurer que les traces soient symmétriques.
+
+D'autres protocoles nécessitent quant à eu plusieurs fils pour transférer des données (ex. une *clock* et un fil de données). Il est alors important que l'information portée par les deux fils arrive en même temps à destination. Cette contrainte s'applique au signaux différentiels, mais aussi à une bonne partie des protocoles dits "synchrones", dont voici quelques exemples:
+- SPI (signaux `MISO`, `MOSI`, `SCLK`)
+- I2C (`SDA`, `SCL`)
+
+Afin de vous assurer que le délai de propagation soit le même entre deux traces, vous pouvez vous baser sur leur longueur. Dans une version de KiCad à venir (KiCad 10), vous aurez aussi des outils pour mesurer directement les temps de propagation; dans notre cas, on peut se contenter de mesurer la longueur, en s'assurant que les traces soient les plus symmétriques possible. Pour vous assurer que deux traces aient la même longueur, vous pouvez utiliser l'outil **Tune Length of Single Track** (touche `7`) qui se trouve juste en-dessous de l'outil pour placer des traces dans le menu de droite. Une fois sélectionné, vous pouvez placer votre curseur sur vos traces pour qu'ils vous donne leur longueur. Vous pouvez ensuite cliquer sur les plus courte et il vous proposera alors de faire un serpentin pour augmenter leur longueur. Voici un exemple tiré du template:
+
+<p align="center">
+<img alt="Exemple d'ajustement de longueur de trace" src="https://github.com/user-attachments/assets/6faf8075-9a60-4aca-b870-af2cfd66235d" />
+</p>
+
+De manière générale, il est quand même recommandé de garder la même longueur de trace pour les signaux de tous les protocoles si possible
+
+> **En résumé**: portez attention à la symmétrie et la longueur de vos traces pour tous les signaux de protocoles de communication.
 
 # Contraintes du manufacturier
 
