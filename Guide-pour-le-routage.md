@@ -87,6 +87,16 @@ De manière générale, il est quand même recommandé de garder la même longue
 
 # Contraintes du manufacturier
 
+Nous faisons imprimer nos PCBs par JLCPCB. Il faut donc s'assurer de respecter leur contraintes avant d'envoyer notre PCB. Ces dernières sont disponibles sur leur site et sont mise à jour de temps en temps: https://jlcpcb.com/capabilities/. Normalement, vous n'aurez pas de problèmes si vous utilisez les paramètres par défaut de KiCad.
+
+Il se peut quand même que vous ayez à changer certaines dimensions ou autres paramètres (ex. taille de texte, largeur d'une trace, forme du board (edge cuts), etc.). Si c'est le cas, assurez vous de respecter les valeurs listées sur le site du manufacturier.
+
+Ces contraintes s'appliquent aussi à l'assemblage du PCB (pour rappel, l'assemblage c'est l'étape de soudure des composants sur le PCB après qu'ils soit imprimé). Nous faisons assembler nos pièces *surface mount* ainsi que quelques pièces *through hole* par JLCPCB pour se sauver du temps. Par contre, nous cherchons toujours à payer le forfait "Economic PCBA"...
+
+TODO: à continuer
+
 # Condensateurs de découplage
+
+# Recommandation des datasheets
 
 # DRC
