@@ -60,4 +60,6 @@ Bien sûr, cette considération ne s'applique pas vraiment aux *nets* qui sont s
 
 # Contraintes du manufacturier
 
+# Condensateurs de découplage
+
 # DRC
