@@ -105,6 +105,36 @@ Les condensateurs de découplage permettent de réduire les effets de bruits ext
 
 > **En résumé**: assurez vous de bien identifier les condensateurs de découplage et de les mettres près des pin où ils sont utiles.
 
-# Recommandation des datasheets et des manufacturiers
+# Recommandations des datasheets et des manufacturiers
+
+Les manufacturiers de composants électroniques ajoutent parfois des recommandations pour le placement et le routage de leur composant. Celles-si se trouvent souvent dans les datasheet, mais des fois aussi des des documents supplémentaires appelés "Application Notes" (ou "AN"). Il faut alors les trouver sur la page produit du manufacturier. Par exemple, le document AN4794 de la puce MCP2515 (page produit: https://www.microchip.com/en-us/product/MCP2515) présente des exemples de routage pour plusieurs parties des circuits entourant la puce dans la section 2 dédiée au MCP2515. Vous pourrez trouver des exemples similaires tout dépendant des pièces que vous utilisez.
+
+Si vous êtes en mesure de trouver de telles recommandations, je vous conseille fortement de les suivre le plus possible!
+
+> **En résumé**: pour les puces et autres composants électroniques avec plusieurs pins, allez fouiller la documentation du manufacturier pour des recommandations sur le routage autours de la pièce!
 
 # DRC
+
+L'éditeur de schéma de KiCad possède un outil très utile pour vous aider lors du placement et routage: le **Design Rules Checker**. Cette fenêtre est accessible par un petit bouton dans le menu du haut de KiCad (voir flèche rouge) et ressemble à ceci:
+
+<p align="center">
+<img alt="Fenêtre du Design Rules Checker" src="https://github.com/user-attachments/assets/c4a51156-36d6-4252-b288-5223926a2e9a" />
+</p>
+
+Gardez les options cochées tel que sur la capture et appuyez sur le bouton **Run DRC** pour que KiCad réalise une analyse de votre routage. Il pourra vous indiquer si vous manquez de connexions tel que décrit dans le schéma et pourra vous prévenir de certains problèmes éventuels d'impression (ex. Texte par-dessus un pad) ou d'assemblage (ex. composant qui dépasse sur un autre). Chaque erreur ou avertissement vient avec une petite flèche jaune qui apparaîtera sur votre PCB, vous aidant à les identifier et les localiser. Vous pouvez cliquer sur un item dans la liste du DRC pour la localiser rapidement. Dans l'éditeur de PCB, vous pouvez aussi double-cliquer sur une flèche jaune (qui seront apparues après avoir roulé le DRC) pour ouvrir la fenêtre du DRC et afficher le message. Les flèches en question ressemblent à ceci:
+
+<p align="center">
+<img alt="Flèche résultante du DRC dans l'éditeur de PCB" src="https://github.com/user-attachments/assets/1ee319ac-7feb-4f56-b31d-478fe2cba2f7" />
+</p>
+
+Je vous conseille de rouler fréquemment le DRC, car il vous permettra de réaliser rapidement des erreurs en cours de conception. Il peut-être très compliqué de re-router certaines partie du PCB une fois qu'il est trop avancé, donc c'est très utile de remarquer ces problèmes le plus tôt possible. Si vous ne comprenez pas un message d'erreur ou d'avertissement, vous pouvez envoyer un message sur Discord ou faire une recherche rapide en ligne. Dans la prochaine version de KiCad (KiCad 10), vous aurez aussi certaines options de résolution automatiques de problèmes.
+
+Il est possible de configurer quels messages vous voulez afficher dans la fenêtre du DRC et même de définir vos propres règles et message d'avertissement/d'erreur. Pour se faire, vous pouvez aller dans la section *Design Rules* de la configuration du *board* (accessible par l'icône pointé par la flèche rouge):
+
+<p align="center">
+<img alt="Configuration des règles de design" src="https://github.com/user-attachments/assets/60eb07bd-e81c-48be-a2f1-7b0d20749bb4" />
+</p>
+
+Malheureusement, nous n'avons pas encore de fichier décrivrant tous les paramètres de notre manufacturier ou pour Exocet, mais cela pourrait arriver dans le futur! Normalement, il n'y a rien à changer, mais vous pourriez être portés à changer la sévérité des différents messages sur la page *Violation Severity* si vous trouvez qu'un message apparaît trop souvent, mais ne nécessite pas d'être réglé.
+
+> **En résumé**: lancez fréquemment le DRC afin d'être certains de toujours le respecter
