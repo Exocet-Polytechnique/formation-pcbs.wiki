@@ -97,7 +97,7 @@ Ces contraintes s'appliquent aussi à l'assemblage du PCB (pour rappel, l'assemb
 
 # Condensateurs de découplage
 
-Plusieurs circuits intégrés recommendent l'installation de condensateurs de découplage, généralement au niveau des alimentations. C'est le cas par exemple de nos microcontrôleurs STM32 (voir section 5.1.6 de la datasheet disponible ici: https://www.st.com/en/microcontrollers-microprocessors/stm32g474rb.html). Généralement, ces derniers sont placés près des pins d'alimentation. Leur taille est très souvent décrite dans les datasheet des composants que vous utilisez.
+Plusieurs circuits intégrés recommendent l'installation de condensateurs de découplage, généralement au niveau des alimentations. C'est le cas par exemple de nos microcontrôleurs STM32 (voir section 5.1.6 de la datasheet disponible ici: https://www.st.com/en/microcontrollers-microprocessors/stm32g474rb.html). Généralement, ces derniers sont placés près des pins d'alimentation. Leur taille est très souvent décrite dans les datasheets des composants que vous utilisez.
 
 Ainsi, il y a souvent 1 condensateur de 10nF par pin et un condensateur un peu plus gros (100nF, voir quelques uF) pour un ensemble de pins. Les petits doivent être placés les plus proche possible de la pin à laquelle ils sont associés (il est donc reocmmandé de prendre un petit *package* comme 0402). Ne laissez jamais une pin qui nécessite un condensateur de découplage sans ce dernier, même si cela respecterait techniquement le schéma! Pour les plus gros condensateurs, vous pouvez les placer un peu plus loins, car ils sont partagés par plusieurs pins. Parfois, les manufacturiers de composants vont aussi indiquer des recommandations pour le placement de ces condensateurs dans les datasheet.
 
