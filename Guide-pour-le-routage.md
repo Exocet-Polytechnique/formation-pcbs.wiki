@@ -121,7 +121,7 @@ L'éditeur de schéma de KiCad possède un outil très utile pour vous aider lor
 <img alt="Fenêtre du Design Rules Checker" src="https://github.com/user-attachments/assets/c4a51156-36d6-4252-b288-5223926a2e9a" />
 </p>
 
-Gardez les options cochées tel que sur la capture et appuyez sur le bouton **Run DRC** pour que KiCad réalise une analyse de votre routage. Il pourra vous indiquer si vous manquez de connexions tel que décrit dans le schéma et pourra vous prévenir de certains problèmes éventuels d'impression (ex. Texte par-dessus un pad) ou d'assemblage (ex. composant qui dépasse sur un autre). Chaque erreur ou avertissement vient avec une petite flèche jaune qui apparaîtera sur votre PCB, vous aidant à les identifier et les localiser. Vous pouvez cliquer sur un item dans la liste du DRC pour la localiser rapidement. Dans l'éditeur de PCB, vous pouvez aussi double-cliquer sur une flèche jaune (qui seront apparues après avoir roulé le DRC) pour ouvrir la fenêtre du DRC et afficher le message. Les flèches en question ressemblent à ceci:
+Gardez les options cochées comme sur la capture et appuyez sur le bouton **Run DRC** pour que KiCad réalise une analyse de votre routage. Il pourra vous indiquer si vous manquez de connexions tel que décrit dans le schéma et pourra vous prévenir de certains problèmes éventuels d'impression (ex. Texte par-dessus un pad) ou d'assemblage (ex. composant qui dépasse sur un autre). Chaque erreur ou avertissement vient avec une petite flèche jaune qui apparaîtera sur votre PCB, vous aidant à les identifier et les localiser. Vous pouvez cliquer sur un item dans la liste du DRC pour la localiser rapidement. Dans l'éditeur de PCB, vous pouvez aussi double-cliquer sur une flèche jaune (qui seront apparues après avoir roulé le DRC) pour ouvrir la fenêtre du DRC et afficher le message. Les flèches en question ressemblent à ceci:
 
 <p align="center">
 <img alt="Flèche résultante du DRC dans l'éditeur de PCB" src="https://github.com/user-attachments/assets/1ee319ac-7feb-4f56-b31d-478fe2cba2f7" />
@@ -129,7 +129,7 @@ Gardez les options cochées tel que sur la capture et appuyez sur le bouton **Ru
 
 Je vous conseille de rouler fréquemment le DRC, car il vous permettra de réaliser rapidement des erreurs en cours de conception. Il peut-être très compliqué de re-router certaines partie du PCB une fois qu'il est trop avancé, donc c'est très utile de remarquer ces problèmes le plus tôt possible. Si vous ne comprenez pas un message d'erreur ou d'avertissement, vous pouvez envoyer un message sur Discord ou faire une recherche rapide en ligne. Dans la prochaine version de KiCad (KiCad 10), vous aurez aussi certaines options de résolution automatiques de problèmes.
 
-Il est possible de configurer quels messages vous voulez afficher dans la fenêtre du DRC et même de définir vos propres règles et message d'avertissement/d'erreur. Pour se faire, vous pouvez aller dans la section *Design Rules* de la configuration du *board* (accessible par l'icône pointé par la flèche rouge):
+Il est possible de configurer quels messages vous voulez afficher dans la fenêtre du DRC et même de définir vos propres règles et message d'avertissement/d'erreur. Pour ce faire, vous pouvez aller dans la section *Design Rules* de la configuration du *board* (accessible par l'icône pointé par la flèche rouge):
 
 <p align="center">
 <img alt="Configuration des règles de design" src="https://github.com/user-attachments/assets/60eb07bd-e81c-48be-a2f1-7b0d20749bb4" />
