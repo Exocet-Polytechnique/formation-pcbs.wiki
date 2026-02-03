@@ -87,16 +87,24 @@ De manière générale, il est quand même recommandé de garder la même longue
 
 # Contraintes du manufacturier
 
-Nous faisons imprimer nos PCBs par JLCPCB. Il faut donc s'assurer de respecter leur contraintes avant d'envoyer notre PCB. Ces dernières sont disponibles sur leur site et sont mise à jour de temps en temps: https://jlcpcb.com/capabilities/. Normalement, vous n'aurez pas de problèmes si vous utilisez les paramètres par défaut de KiCad.
+Nous faisons imprimer nos PCBs par JLCPCB. Il faut donc s'assurer de respecter leur contraintes d'impression et d'assemblage avant d'envoyer notre PCB. Ces dernières sont disponibles sur leur site et sont mises à jour de temps en temps: https://jlcpcb.com/capabilities/. Normalement, vous n'aurez pas de problèmes avec ça si vous utilisez les paramètres par défaut de KiCad.
 
 Il se peut quand même que vous ayez à changer certaines dimensions ou autres paramètres (ex. taille de texte, largeur d'une trace, forme du board (edge cuts), etc.). Si c'est le cas, assurez vous de respecter les valeurs listées sur le site du manufacturier.
 
-Ces contraintes s'appliquent aussi à l'assemblage du PCB (pour rappel, l'assemblage c'est l'étape de soudure des composants sur le PCB après qu'ils soit imprimé). Nous faisons assembler nos pièces *surface mount* ainsi que quelques pièces *through hole* par JLCPCB pour se sauver du temps. Par contre, nous cherchons toujours à payer le forfait "Economic PCBA"...
+Ces contraintes s'appliquent aussi à l'assemblage du PCB (pour rappel, l'assemblage c'est l'étape de soudure des composants sur le PCB après qu'ils soit imprimé). Nous faisons assembler nos pièces *surface mount* ainsi que quelques pièces *through hole* par JLCPCB pour se sauver du temps. Par contre, nous cherchons toujours à payer le forfait "Economic PCBA". Vous pouvez aller voir les capacités pour l'assemblage de JLCPCB dans l'onglet **PCB Assembly**: https://jlcpcb.com/capabilities/pcb-assembly-capabilities, dans la colonne **Economic PCBA**. Une caractéristique importante de ce forfait est qu'il n'est possible de faire assembler le PCB que d'un côté.
 
-TODO: à continuer
+> **En résumé**: assurez vous de respecter les contraintes du manufacturier, bien que les paramètres par défaut de KiCad les respectent pour la grande majorité des cas. Assurez vous aussi de placer vos composant sur une seule face du PCB.
 
 # Condensateurs de découplage
 
-# Recommandation des datasheets
+Plusieurs circuits intégrés recommendent l'installation de condensateurs de découplage, généralement au niveau des alimentations. C'est le cas par exemple de nos microcontrôleurs STM32 (voir section 5.1.6 de la datasheet disponible ici: https://www.st.com/en/microcontrollers-microprocessors/stm32g474rb.html). Généralement, ces derniers sont placés près des pins d'alimentation. Leur taille est très souvent décrite dans les datasheet des composants que vous utilisez.
+
+Ainsi, il y a souvent 1 condensateur de 10nF par pin et un condensateur un peu plus gros (100nF, voir quelques uF) pour un ensemble de pins. Les petits doivent être placés les plus proche possible de la pin à laquelle ils sont associés (il est donc reocmmandé de prendre un petit *package* comme 0402). Ne laissez jamais une pin qui nécessite un condensateur de découplage sans ce dernier, même si cela respecterait techniquement le schéma! Pour les plus gros condensateurs, vous pouvez les placer un peu plus loins, car ils sont partagés par plusieurs pins. Parfois, les manufacturiers de composants vont aussi indiquer des recommandations pour le placement de ces condensateurs dans les datasheet.
+
+Les condensateurs de découplage permettent de réduire les effets de bruits externes sur l'alimentation d'un microcontrôleur. De plus, ils sont utiles lorsque la demande en courant du composant découplé augmente soudainement. Grâce aux condensateurs de découplage, ce "pic" de courant sera attéuné et n'aura pas à se propager à travers le reste du circuit.
+
+> **En résumé**: assurez vous de bien identifier les condensateurs de découplage et de les mettres près des pin où ils sont utiles.
+
+# Recommandation des datasheets et des manufacturiers
 
 # DRC
