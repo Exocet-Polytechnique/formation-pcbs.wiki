@@ -12,6 +12,8 @@ Avec la place supplémentaire, vous pourrez aussi encadrer et décrire les diff�
 
 Comme vous pouvez le voir, toutes les références sont présentes, les composants sont groupés et ces groupes sont étiquetés afin qu'ils soit plus facile de retrouver les différents composants en cas de problème.
 
+**Mise à jour 02/03/2026**: Pour permettre à l'équipe de programmation de plus facilement repérer les PCBs, vous pouvez ajouter le nom du PCB sur le *silkscreen*. Comme ça n'a pas été ajouté dans le template avant de créer certains projets, vous aurez à l'ajouter manuellement à vos PCB si il n'est pas présent.
+
 > **En résumé**: utilisez le silkscreen et n'hésitez pas à agrandir le PCB au besoin!
 
 # Angles des traces
@@ -19,6 +21,8 @@ Comme vous pouvez le voir, toutes les références sont présentes, les composan
 Bien qu'il y ait souvent des débats sur le sujet, le courant d'électrons agit *un peu* comme un courant d'eau: les virages serrés ralentissent le flux. Ainsi, il est recommandé de toujours router ses traces avec des angles d'au plus 45 degrés. Ainsi pour faire passer une trace vertical à l'horizontale, vous pouvez faire deux plus petits virages moins serrés à un angle de 45 degrés chacun.
 
 Il existe aussi des plugins KiCad permettant de faire des traces courbes, mais nous ne devrions pas avoir besoin de les utiliser pour Exocet.
+
+**Mise à jour 02/03/2026**: Cette restriction s'applique tout particulièrement au traces de signaux, mais on vous recommande de l'appliquer sur toutes vos traces quand même par soucis d'esthétique. Gardez aussi cette recommandation en tête lorsque vous placez des vias!
 
 > **En résumé**: évitez de router des traces avec des angles de 90 degrés
 
