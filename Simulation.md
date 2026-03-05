@@ -1,4 +1,4 @@
-# Introduction
+# Introduction générale
 
 KiCad possède un outil intégré pour réaliser différents types de simulation sur vos circuits. De plus, certains symboles de base (résistance, condensateurs, bobines, diodes, etc.) viennent avec des modèles génériques et peuvent donc être utilisés tel-quels pour des simulations rapides.
 
@@ -21,6 +21,8 @@ Cette fenêtre sera expliquée en plus de détails dans la section **Fenêtre de
 Il est possible de réaliser des simulations de signaux numériques avec le logiciel utilisé pour la simulation (`ngspice`, voir section **Détails techniques**), mais ce ne sera pas couvert dans cette page wiki. Pour plus d'infos sur le sujet, voir les exemples dans la section **Ressources utiles**.
 
 > :warning: KiCad demeure un logiciel *open source* maintenu en grande partie par des bénévoles (bien qu'il est possible de faire des dons pour les aider!). Ainsi, il est possible que le simulateur plante (bien que ça ne me soit pas arrivé très souvent) ou ne fonctionne pas tel qu'attendu. Je vais mentionner certains bugs connus à travers ce guide, mais il se peut que vous en trouviez d'autre. Si c'est le cas, soyez patient et essayez de comprendre quelles actions font planter le logiciel. Il se peut que vous puissiez réaliser votre simulation en procédant différement. Vous pouvez aussi [reporter des bugs](https://www.kicad.org/help/report-an-issue/) directement sur le site de KiCad!
+
+Pour toute question, n'hésitez pas à m'écrire (*moi* étant Eliot) sur Discord!
 
 # Schéma et modèles
 
@@ -56,16 +58,16 @@ Ce circuit est composé d'une source `VPULSE` et d'une diode `D` de la section `
 Les valeurs `y1` et `y2` sont en volts et toutes les autres en secondes. Pour la résistance et le condensateur, il suffit simplement de changer leur valeur. Pour ce faire, on peut appuyer sur la touche `V` lorsqu'un des composants est sélectionné ou double-cliquer pour ouvrir les paramètres du symbole et changer `Value` à la valeur désirée. Pour la diode, rien n'a été changé. N'oubliez pas de mettre la tension de référence (utilisez le symbole `0` dans la section `Simulation_SPICE` et non le symbole `GND` qu'on utilise habituellement), sinon la simulation risque de ne pas fonctionner et de laisser un message d'erreur difficile à comprendre.
 
 Comme vous le verrez à travers les exemples, il n'est pas nécessaire de mettre les unitées; seulement les préfixes sont nécessaires:
-- `Meg`: méga-*unité* (10^6)
-- `k`: kilo-*unité* (10^3)
-- *sans préfixe*: *unité* (10^0)
-- `m`: milli-*unité* (10^-3)
-- `u`: micro-*unité* (10^-6)
-- `n`: nano-*unité* (10^-9)
-- `p`: pico-*unité* (10^-12)
-- `f`: femto-*unité* (10^-15)
+- `Meg`: méga-*unité* ($10^6$)
+- `k`: kilo-*unité* ($10^3$)
+- *sans préfixe*: *unité* ($10^0$)
+- `m`: milli-*unité* ($10^{-3}$)
+- `u`: micro-*unité* ($10^{-6}$)
+- `n`: nano-*unité* ($10^{-9}$)
+- `p`: pico-*unité* ($10^{-12}$)
+- `f`: femto-*unité* ($10^{-15}$)
 
-Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Introduction** de la section **Fenêtre de simulation** pour réaliser votre première simulation avec ce circuit.
+Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Présentation** de la section **Fenêtre de simulation** pour réaliser votre première simulation avec ce circuit.
 
 ## Instructions avec l'outil texte
 
@@ -91,11 +93,11 @@ La source de tension `V3` est une source `VDC` dont la valeur a été changée �
 
 J'ai ajouté un *label* `Vout` pour identifier la sortie plus facilement. Pour ce faire, il suffit de créer un label régulier (touche `L` ou bouton *Place Net Labels* à droite). Nous verrons en plus de détails l'utilisation des labels plus loin.
 
-Finalement, deux directives spices on été ajoutées:
+Finalement, deux directives SPICE on été ajoutées:
 - `.ic v(/Vout)=2`: cette instruction permet d'imposer une valeur initial au signal `Vout` (identifié par le label) de 2 volts. Il est possible d'enchaîner plusieurs conditions initiales dans une même instruction `.ic`
 - `.meas tran meas1 pp v(/Vout) from=70m`: cette directive demande au simulateur de mesurer la tension *peak-to-peak* du signal `Vout` à partir de 70 ms. Le résultat sera appelé `meas1` et sera disponible dans la console de simulation (voir plus bas). Bien sûr, il existe plusieurs autres types de mesures possibles.
 
-Pour davantages d'informations sur les directives disponibles et leurs paramètres, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
+Pour davantage d'informations sur les directives disponibles et leurs paramètres, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
 
 Le résultat de la simulation de ce circuit est présenté dans la sous-section d'**Introduction** de la section **Fenêtre de simulation plus bas**.
 
@@ -150,6 +152,75 @@ TODO: Net/labels/signaux
 TODO: Organisation du schéma pour la simulation (*exclude from simulation* + incluant pour texte, pages, noms de signaux, cacher des paramètres, etc.)
 
 # Fenêtre de simulation
+
+## Présentation
+
+La fenêtre de simulation permet d'observer les résultats de la simulation, prendre des mesures, exporter les graphiques générés, etc. Dans cette sous-section on verra les principales parties qui la composent. Une fois votre circuit réalisé dans l'éditeur de schémas de KiCad (voir exemple de la sous-section **Modèles de base** de la section **Schéma et modèles ci-dessus**), vous pouvez ouvrir la fenêtre de simulation en allant dans `Inspect -> Simulator`:
+
+<p align="center">
+<img alt="Menu pour ouvrir la fenêtre de simulation" src="https://github.com/user-attachments/assets/9bfc9eb8-fd86-46d8-8af8-50e13e21f527" />
+</p>
+
+La fenêtre du simulateur qui s'ouvre ressemble alors à ceci:
+
+<p align="center">
+<img alt="Fenêtre de simulation vide" src="https://github.com/user-attachments/assets/5de716b9-73e1-44e3-996b-e301ddacb55c" />
+</p>
+
+### Barre d'outils
+La barre d'outils de la fenêtre de simulation ressemble à ceci et contient des boutons pour la majorité des actions que vous aurez à effectuer dans le simulateur:
+
+<p align="center">
+<img alt="Barre d'outil de la fenêtre de simulation" src="https://github.com/user-attachments/assets/b6c5f3c5-f9b2-439f-a537-cef48ef2abf3" />
+</p>
+
+Certains boutons sont inaccessibles, car nous n'avons pas encore lancé de simulation.
+
+De gauche à droite, voici les outils disponibles:
+- `Open Workbook...` et `Save Workbook`: KiCad permet de sauvegarder les simulation réalisées (paramètres de simulations, mesures, etc.) pour les ré-ouvrir entre deux sessions
+- `New Analysis Tab...` et `Edit Analysis Tab...`: KiCad permet de réaliser plusieurs types de simulation (décrits plus loin), ces boutons permettent de créer configurer une nouvelle simulation et de changer les paramètres de la simulation actuelle
+- `Run Simulation` et `Stop Simulation`: Permettent de démarrer ou relancer une simulation (ex. après avoir changé les valeurs de certains composants) ou d'arrêter la simulation en cours si possible
+- Options de zoom: permettent de *zoomer* sur les graphiques ou de revenir au *zoom* initial
+- `Probe Schematic...` et `Add tuned value...`: Le premier bouton (en forme de sonde) vous permet de sélectionner un signal ou un composant dans votre circuit pour afficher automatiquement sa valeur dans un les graphiques. Nous verrons comment l'utiliser plus loin. Le deuxième bouton (en forme de tournevis) permet de choisir un composant dont un veut rapidement ajuster la valeur. Une petite interface apparaîtra alors sur la fenêtre de simulation, ce qui est plus pratique que de faire plusieurs allers-retours dans l'éditeur de schéma pour tester différentes valeurs.
+- `User-defined Signals` et `Show SPICE Netlist`: Le premier bouton permet de définir vos propres signaux (ex. différence entre deux tensions) qu'il pourra ensuite afficher dans un graphique. La *Netlist* est une version textuelle de votre circuit que KiCad génère pour ngspice, qui l'utilisera alors pour les simulations.
+
+### Graphique et onglets
+
+Lançons maintenant une simulation en appuyant sur le bouton `Run Simulation`. Cela devrait ouvrir une fenêtre pour configurer la nouvelle simulation si c'est la première qui est lancée. À noter qu'on aurait aussi pu cliquer sur le bouton `New Analysis Tab` et ensuite sur le bouton `Run Simulation` pour la lancer, une fois configurée. Dans `Analysis Type`, sélectionnez `TRAN - Transient Analysis`. La fenêtre de configuration devrait alors ressembler à ceci:
+
+<p align="center">
+<img alt="Fenêtre de configuration d'une simulation transitoire" src="https://github.com/user-attachments/assets/bcd068b5-94c8-4f80-a488-1b30c932b324" />
+</p>
+
+Vous pouvez alors entrer un `Step time` (le pas de temps) et un `Final time` (le temps de simulation). Ces valeurs peuvent être modifiées par la suite en cliquant sur le bouton `Edit Analysis Tab`, qui ouvre une fenêtre similaire à la précédente, à l'exception que le choix du type de simulation ne sera plus présent. Pour notre première simulation, en utilisant le circuit tel que décrit plus haut, nous prendrons un pas de temps de `1u` et un temps de simulation de `5m`.
+
+> **Note**: Pour certaines simulations, on voudra commencer la simulation un peu plus tard afin d'ignorer la réponse transitoire initiale du circuit et ainsi concentrer l'analyse sur le régime permanent. Dans ce cas, le temps de simulation serait plutôt la différence entre la valeur de `Final time` et `Initial time` et la simulation commencerait à `Initial time`. `ngspice` simulera quand même le circuit entre t=0 et le temps de départ, mais n'affichera pas les valeurs dans les graphiques et ne les utilisera pas pour les mesures.
+
+Une fois les paramètre entrés, vous pouvez cliquer sur `OK` pour lancer la simulation (si vous avez utilisé le bouton `New Analysis Tab...` vous devrez ensuite appuyer sur `Run Simulation...`). Un nouvel onglet avec un graphique vide devrait alors apparaître. KiCad permet d'avoir plusieurs onglets pour différentes simulations (différents types et/ou différents paramètres). Si vous vouliez faire une nouvelle simulation, vous pourriez cliquer sur le bouton `New Analysis Tab...`.
+
+Il faut maintenant dire à KiCad quels signaux nous voulons afficher. Pour ce faire, vous pouvez cliquer sur l'outil `Probe Schematic...` <img width="35" height="27" alt="image" src="https://github.com/user-attachments/assets/7da8eb0b-1ee3-4369-aae0-581377753f15" /> qui vous amène alors à votre schéma où vous pouvez sélectionner:
+- Des tensions en cliquant sur des fils (qui devraient devenir rose lorsque vous placez votre curseur au-dessus) ou
+- Des courants en cliquant sur les *pins* de vos symboles (votre curseur devrait changer d'icône pour une pince ampèrmétrique).
+
+Vous pouvez cliquer sur les fils de chaque côté de la diode, appuyer sur `ESC` (sur votre clavier) pour quitter le mode *Probe* et ensuite retourner à la fenêtre de simulation. Vous devriez alors observer le graphique suivant:
+
+<p align="center">
+<img alt="Graphique avec les signaux de chaque côté de la diode pour la première simulation" src="https://github.com/user-attachments/assets/42ad8a13-5f31-497f-85a7-a90c291075cc" />
+</p>
+
+> **Note**: Les couleurs peuvent varier selon l'ordre dans lequel vous avez sélectionné les signaux, le thème de couleurs de KiCad, etc.
+
+### Signaux
+
+> :warning: **Attention**: le sens du courant dépend de l'orientation des composants dans votre schéma! TODO: expliquer
+
+### Curseurs
+
+### Mesures
+
+### Valeur ajustables (*tuned values*)
+
+## Types de simulation
 
 TODO:
 - Introduction à la fenêtre de simulation: barre d'outils, plot, console, signaux, curseurs, mesures, pour le courant: indiquer que le sens des composants (i.e. résistance) est important
