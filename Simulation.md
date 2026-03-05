@@ -67,7 +67,7 @@ Comme vous le verrez à travers les exemples, il n'est pas nécessaire de mettre
 - `p`: pico-*unité* ($10^{-12}$)
 - `f`: femto-*unité* ($10^{-15}$)
 
-Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Présentation** de la section **Fenêtre de simulation** pour réaliser votre première simulation avec ce circuit.
+Avec ce circuit, je vous conseille maintenant de passer à la sous-section **Présentation** (jusqu'à la sous-section **Graphique et onglets**) de la section **Fenêtre de simulation** pour réaliser votre première simulation avec ce circuit.
 
 ## Instructions avec l'outil texte
 
@@ -99,7 +99,7 @@ Finalement, deux directives SPICE on été ajoutées:
 
 Pour davantage d'informations sur les directives disponibles et leurs paramètres, vous pouvez vous référer à la documentation de `ngspice` tel que décrit dans la section **Détails techniques**. La majorité des instructions sont compatibles avec celles de LTSpice ou d'autres logiciels de simulation.
 
-Le résultat de la simulation de ce circuit est présenté dans la sous-section d'**Introduction** de la section **Fenêtre de simulation plus bas**.
+Le résultat de la simulation de ce circuit est présenté dans la sous-section sur les **Curseurs** de la section **Fenêtre de simulation plus bas**.
 
 ## Importation de modèles et paramètres
 
@@ -193,6 +193,8 @@ Vous pouvez aussi exclure des instructions texte de la simulation en ouvrant leu
 
 Il n'est pas nécessaire d'exclure les textes informatifs si ceux-ci ne contiennent pas d'instructions SPICE, KiCad sera en mesure de les ignorer automatiquement.
 
+Finalement, il est aussi possible d'exclure des pages au complet d'une simulation, d'une manière similaire aux blocs de texte.
+
 ### 4. Cacher des paramètres
 
 Afin d'alléger vos schémas, il peut être utile de cacher certains paramètres de vos modèles. Par exemple, il le texte mauve de la première capture d'écran n'est pas toujours nécessaire pour comprendre le circuit simulé. Il est possible de cacher ce texte en double-cliquant dessus puis en décochant `Visible`:
@@ -219,7 +221,18 @@ La fenêtre du simulateur qui s'ouvre ressemble alors à ceci:
 <img alt="Fenêtre de simulation vide" src="https://github.com/user-attachments/assets/5de716b9-73e1-44e3-996b-e301ddacb55c" />
 </p>
 
-### Barre d'outils
+Le simulateur de KiCad permet de réaliser plusieurs types de simulations, tels que:
+- OP: pour trouver le point d'opération d'un circuit (ne produit pas de graphique)
+- AC: simulation en petit signal (diagrammes de Bode)
+- TRAN: simulation dans le temps
+- FFT: transformée de Fourier (nécessite une simulation transitoire au préalable)
+- DC: pour des balayages en courant continu (valeur d'une résistance, tension et/ou température). Il est possible de faire varier deux paramètres à la fois.
+
+> :warning: **Attention**: il y a un petit *bug*, du moins avec KiCad 9 sur Linux, avec les transformées de Fourier. Après avoir créé un nouvel onglet pour cette simulation et avoir choisi les signaux désirés, il faut relancer la simulation transitoire avant d'obtenir la transformée de Fourier (L'erreur ressemblera à *no such plot named tran1* dans la console).
+
+On ne se concentrera que sur les simulations transitoires pour ce guide.
+
+## Barre d'outils
 La barre d'outils de la fenêtre de simulation ressemble à ceci et contient des boutons pour la majorité des actions que vous aurez à effectuer dans le simulateur:
 
 <p align="center">
@@ -234,9 +247,9 @@ De gauche à droite, voici les outils disponibles:
 - `Run Simulation` et `Stop Simulation`: Permettent de démarrer ou relancer une simulation (ex. après avoir changé les valeurs de certains composants) ou d'arrêter la simulation en cours si possible
 - Options de zoom: permettent de *zoomer* sur les graphiques ou de revenir au *zoom* initial
 - `Probe Schematic...` et `Add tuned value...`: Le premier bouton (en forme de sonde) vous permet de sélectionner un signal ou un composant dans votre circuit pour afficher automatiquement sa valeur dans un les graphiques. Nous verrons comment l'utiliser plus loin. Le deuxième bouton (en forme de tournevis) permet de choisir un composant dont un veut rapidement ajuster la valeur. Une petite interface apparaîtra alors sur la fenêtre de simulation, ce qui est plus pratique que de faire plusieurs allers-retours dans l'éditeur de schéma pour tester différentes valeurs.
-- `User-defined Signals` et `Show SPICE Netlist`: Le premier bouton permet de définir vos propres signaux (ex. différence entre deux tensions) qu'il pourra ensuite afficher dans un graphique. La *Netlist* est une version textuelle de votre circuit que KiCad génère pour ngspice, qui l'utilisera alors pour les simulations.
+- `User-defined Signals` et `Show SPICE Netlist`: Le premier bouton permet de définir vos propres signaux (ex. différence entre deux tensions) qu'il pourra ensuite afficher dans un graphique. La *Netlist* est une version textuelle de votre circuit que KiCad génère pour ngspice, qui l'utilisera alors pour les simulations. Pour notre utilisation, elle ne sera jamais réellement utile, à part peut-être pour *débugger* un circuit.
 
-### Graphique et onglets
+## Graphique et onglets
 
 Lançons maintenant une simulation en appuyant sur le bouton `Run Simulation`. Cela devrait ouvrir une fenêtre pour configurer la nouvelle simulation si c'est la première qui est lancée. À noter qu'on aurait aussi pu cliquer sur le bouton `New Analysis Tab` et ensuite sur le bouton `Run Simulation` pour la lancer, une fois configurée. Dans `Analysis Type`, sélectionnez `TRAN - Transient Analysis`. La fenêtre de configuration devrait alors ressembler à ceci:
 
@@ -262,23 +275,85 @@ Vous pouvez cliquer sur les fils de chaque côté de la diode, appuyer sur `ESC`
 
 > **Note**: Les couleurs peuvent varier selon l'ordre dans lequel vous avez sélectionné les signaux, le thème de couleurs de KiCad, etc.
 
-### Signaux
+## Signaux
 
-> :warning: **Attention**: le sens du courant dépend de l'orientation des composants dans votre schéma! TODO: expliquer
+En haut à droite de la fenête de simulation se trouve une liste des signaux définis par votre circuit:
 
-### Curseurs
+<p align="center">
+<img alt="Affichage des signaux sur la fenêtre de simulation" src="https://github.com/user-attachments/assets/1cb3520b-6172-44e9-8b64-13f186c1031c" />
+</p>
 
-### Mesures
+Ces derniers représentent:
+- La tension dans chaque *net* de votre circuit (`V(<nom du net>)`)
+- Le courant entrant ou sortant des pins de vos composants (`I(<nom>:<pin>)`)
+- Le courant traversant des dipôles (`I(<nom>)`)
+- La puissance dissipée ou générée dans les dipôles (`P(<nom>)`)
 
-### Valeur ajustables (*tuned values*)
+> :warning: **Attention**: le sens du courant dans les dipôles (résistances, condesnateurs, etc.) dépend de l'orientation de ces composants dans votre schéma! Le courant est affiché dans la direction allant de la pin 1 à la pin 2 du symbole pour les composants passifs et dans la direction inverse pour les sources. Vous pouvez afficher les numéros de pin dans le schéma pour vous assurer de mesurer le courant dans la bonne direction.
 
-## Types de simulation
+Vous pouvez configurer les signaux (tensions, courants et/ou puissances) à garder dans la simulation dans le menu de configuration de cette dernière.
 
-TODO:
-- Introduction à la fenêtre de simulation: barre d'outils, plot, console, signaux, curseurs, mesures, pour le courant: indiquer que le sens des composants (i.e. résistance) est important
-- Types de simulation (et problèmes avec la simulation de FFT)
-- Valeurs *tuned*, signaux définis par l'utilisateur, probe, netlist SPICE
-- Sauvegarder les notebooks (et problèmes avec nom de fichier, mesures qui ne disparaîssent pas), export en PNG ou CSV
+La liste des signaux est présenté sous forme d'un tableau où la première colonne est le nom du signal. Les deuxième et troisième permettent d'afficher le signal dans le graphique et de configurer sa couleur. Ils devraient se cocher automatiquement quand vous sélectionnez ces signaux avec l'outil `Probe`, mais vous pouvez les ajouter manuellement via la liste de signaux. Les deux denières colonnes permettent d'ajouter des curseurs comme nous le verrons à la sous-section suivante.
+
+## Curseurs
+
+Pour les signaux présents sur le graphique, il est possible d'ajouter des curseurs (jusqu'à deux au total pour tous les signaux) en cochant les cases `Cursor 1` et `Cursor 2` respectivement dans la liste des signaux pour les courbes désirées. Ceux-ci apparaîtrons alors dans le graphique ainsi que dans le tableau de curseurs au milieu à droite:
+
+<p align="center">
+<img walt="Fenêtre de simulation avec curseurs" src="https://github.com/user-attachments/assets/b6da60fe-9d03-41b7-ae97-4a0b278f5660" />
+</p>
+
+Il est possible de déplacer les curseurs directement dans le graphique ou en changeant la colonne `Time` du tableau. Le tableau présente ensuite les positions en temps et en "valeur" (tension, courant ou puissance) de vos curseurs. Si les deux curseurs sont sur le même signal, KiCad ajoutera aussi une entrée pour la différence (sur les deux axes) entre vos curseurs, comme dans la capture ci-haut.
+
+## Mesures
+
+TODO: noter bug avec les mesures fantôme
+
+## Valeurs ajustables (*tuned values*)
+
+Afin de vous aider à choisir certaines valeurs lors de la conception de vos circuits, vous pouvez les ajouter à la liste de valeurs ajustables via l'outil `Add Tuned Value...` (**attention**: ce dernier ne fonctionne pas avec tous les types de simulation) qui vous permet ensuite de chosir un composant dont vous voulez ajuster la valeur. Vous ne pouvez que ajuster la valeur des composants dans le modèle va lire le `Field` "Value" du symbole (ce qui est les cas pour les résistances, condensateurs, bobines et sources continues entre autres). Une fois le ou les composants sélectionés, vous verrez un menu d'ajustement de valeur apparaître en bas à droite de la fenêtre de simulation:
+
+<p align="center">
+<img alt="Outil d'ajustement de valeur" src="https://github.com/user-attachments/assets/d0be564a-821a-4578-9a2e-f415cfd9ef93" />
+</p>
+
+Ce menu permet de définir les valeurs maximale (en haut), minimale (en bas) et actuelle (au milieu). Il est possible de restreindre les valeurs possibles à certaines séries telles que E24 pour les résistances à 5%. La simulation transitoire est relancée automatiquement à chaque modification de la valeur.
+
+## Console
+
+La console, qui se situe en bas à gauche de la fenêtre de simulation, permet d'obtenir toutes sortes d'informations textuelles sur la commande. Voici quelques exemples:
+- Erreurs survenues lors de la simulation (bien qu'elles ne soient jamais très compréhensibles);
+- Résultats des mesures (notamment celles définies via des instructions texte);
+- Résultats de certaines simulations telles que le calcul du point d'opération.
+
+Voici par exemple ce qui apparaît dans la console après avoir simulé le circuit de la sous-sections **Instructions avec l'outil texte** ci-dessus:
+
+<p align="center">
+<img alt="Résultats de l'instruction .meas dans la console" src="https://github.com/user-attachments/assets/8aed9744-b3e7-4c6c-94b4-05e9f931d419" />
+</p>
+
+## Signaux définis par l'utilisateur
+
+En cliquant sur le bouton `User-defined Signals...` 
+<img width="35" height="28" alt="image" src="https://github.com/user-attachments/assets/a92c5950-43fa-4021-aed7-230fa291220b" />, il est possible de définir de nouveaux signaux à afficher dans le graphique, par exemple la différence entre deux signaux existants. Voici à quoi ressemble le menu qui devrait s'ouvrir (avec un signal comme exemple):
+
+<p align="center">
+<img alt="Menu pour signaux définis par l'utilisateur" src="https://github.com/user-attachments/assets/dba60978-4e07-417f-ba2e-c27445c5adf5" />
+</p>
+
+Il est possible d'ajouter ou d'enlever un signal avec les boutons en bas à gauche (Le "+" et l'icône de poubelle). Pour plus d'informations sur la syntaxe et les opérations disponibles, vous pouvez cliquer sur le lien `Syntax help`.
+
+## Sauvegarde des graphiques et des simulations
+
+Il existe plusieurs options de sauvegarde et d'export dans le menu `File`:
+
+<p align="center">
+<img alt="Options de sauvgarde des simulations" src="https://github.com/user-attachments/assets/980b834d-c6a2-4214-b892-8a626d29f457" />
+</p>
+
+Les premières (en vert) concernent la sauvegarde des *workbooks*. Tel que brièvement mentionné précédemment, ces derniers contiennent les paramètres des différents onglets de simulation ainsi que les mesures réalisées. Les quatres autres (en rouge) permettent de sauvegarder ou copier le graphique de l'onglet actuel.
+
+> **Note**: il y a un petit *bug* avec la sauvegarde des *workbook*: lorsqu'on ouvre la fenêtre de simulation, KiCad essaye de ré-ouvrir le dernier *workbook* ouvert pour le projet. Par contre, il n'arrive parfois pas à bien retrouver le fichier si il n'est pas dans le même dossier que le fichier `.kicad_pro`. Vous pouvez alors ignorer l'erreur qui s'affiche à l'ouverture de la fenêtre de simulation et manuellement ré-ouvrir le fichier.
 
 # Détails techniques
 
