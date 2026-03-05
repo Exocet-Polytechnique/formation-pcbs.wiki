@@ -131,9 +131,25 @@ Passons maintenant à un petit exemple de simulation avec le transistor que nous
 <img alt="Circuit avec MOSFET IRFB4321 pour simulation" src="https://github.com/user-attachments/assets/d6df3a5d-f913-4358-a5cd-f5656941cdd1" />
 </p>
 
-Les paramètres de la source `V2` sont cachés (voir section suivante), mais sont les suivants: `y1=0 y2=10 td=2n tr=2n tf=2n tw=1m per=2m`. Cette dernière prend essentiellement le rôle d'un *gate driver* dans cette simulation.
+Les paramètres de la source `V2` sont cachés (voir section suivante), mais sont les suivants: `y1=0 y2=10 td=2n tr=2n tf=2n tw=1m per=2m`. Cette dernière prend essentiellement le rôle d'un *gate driver* dans cette simulation. En réalisant une simulation transitoire d'une durée de `5m`, vous devriez obtenir le graphique suivant pour le courant travserant la résistance:
 
-> **TODO**: ajouter un exemple avec un load de puissance constante.
+<p align="center">
+<img alt="Courant dans la résistance pour le circuit avec MOSFET" src="https://github.com/user-attachments/assets/0e62dee6-598d-4368-9379-e3da9ff0c878" />
+</p>
+
+### Charge de puissance constante
+Pour certains projets, il peut être utile d'avoir un modèle de charge à puissance constante. Pour ce faire, vous pouvrez enregistrer le code suivant dans un fichier `.lib` (ex. `power_load.lib`) et l'importer sur un symbole à deux pins dans KiCad (par exemple une résistance):
+```spice
+.subckt PWRLOAD 1 2 p=100
+* 1: +
+* 2: -
+B 1 2 i=limit(0.000001,p/V(1,2),100000)
+.ends PWRLOAD
+```
+
+Je n'irai pas en détail sur le fonctionnement du modèle, mais je le partage tout de même, car il peut être utile pour certaines simulations. Il comporte aussi plusieurs limites, notamment le fait qu'il ne fonctionne qu'en polarisation directe et qu'il faut limiter le courant dans le modèle pour que la simulation converge (sinon on pourrait avoir des divisions par zéro, ce qui poserait porblème). Les limites du courant sont tout de même ajustable selon les besoins de la simulation (il s'agit des premier de dernier paramètre de la fonction `limit` dans le code).
+
+Une fois importé dans KiCad, un paramètre `p` devrait apparaître dans la fenêtre de configuration du modèle de simulation (attention: changer le champ `Value` du symbole ne changera pas cette valeur de puissance). Il définit la puissance en watts dissipée dans la charge et peut être changé selon les besoins. Il faut aussi s'assurer que le symbole est correctement orienté dans le schéma, car le modèle s'attend à ce que le courant passe de la pin 1 (+) à la pin 2 (-). Vous pouvez cocher l'option `Show Pin Numbers` du symbole utilisé comme charge pour vous assurer que la pin `1` se trouve bien du côté positif et la pin `2` du côté négatif.
 
 ## Organisation du schéma
 
@@ -141,15 +157,51 @@ Afin de bien organiser vos schémas pour simulation, voici quelques conseils gé
 
 ### 1. Noms de signaux
 
-TODO: Net/labels/signaux
+Afin de plus facilement retrouver vos signaux dans la fenêtre de simulation (voir plus bas), il est souvent utile de placer des *labels* sur les différents fils de votre circuit. Ces derniers apparaîtrons alors comme `/<nom du label>` à différents endroits, tel que la liste des signaux dans la fenêtre de simulation. Par exemple, nous avons placé un *label* `Vout` sur le circuit de la sous-section **Instructions avec l'outil texte** ci-dessus pour y faire référence dans nos instructions `.meas` et `.ic`.
+
+Il est aussi possible d'utiliser des symboles *globaux*. Les signaux associés à ces derniers n'auront pas de `/` dans leur nom. KiCad vient d'ailleurs avec plusieurs symboles de puissance globaux, accessibles avec la touche `P`, tels que `VDD`, `VCC`, `+24V`, `+3.3V`, etc. Vous pouvez les utiliser pour brancher différentes parties du circuits, mais assurez vous d'avoir une source `VDC`, car ces symboles ne "produisent" pas automatiquement la tension voulue.
 
 ### 2. Séparation en plusieurs pages
 
+Il est possible de réorganiser des circuits complexes en plusieurs pages, voir d'utiliser ces pages pour définir une partie de circuit qui peut être réutilisée à plusieurs endroits. Pour créer une nouvelle page, il faut utiliser la touche `S` du clavier ou le bouton `Draw Hierarchical Sheets` 
+<img width="29" height="29" alt="image" src="https://github.com/user-attachments/assets/770f0835-fba7-4776-a122-716c8d8e43e5" />
+dans la barre d'outils à droite. Une fenêtre apparaît alors où il est possible de donner le nom de la nouvelle page ainsi qu'un nom de fichier. Si ce dernier n'existe pas, il sera créé et la page sera ajoutée. Vous pouvez alors ouvrir et modifier cette nouvelle page en double-cliquant dessus où en la sélectionnant dans le `Hierarchy Navigator`, accessible avec ce bouton: 
+<img width="30" height="32" alt="image" src="https://github.com/user-attachments/assets/7b4deadf-39cd-4edb-b1f7-a80c7fc62fa5" />
+
+Il est possible de réutiliser une page existante en utilisant un nom de fichier existant dans le menu qui apparaît après avoir appuyé sur `S`. Il faut par contre s'assurer d'utiliser un nom de page différent afin de ne pas créer de conflit de nom.
+
+> Pour rappel, il existe trois types principaux de *labels* dans KiCad:
+> - `Local`: uniques à la page actuelle;
+> - `Global`: partagés entres toutes les pages et
+> - `Hierarchical`: permettant d'exposer des entrées/sortie d'une page des les page y faisant référence.
+>
+> Le nom des signaux globaux sera toujours le nom du *label* lui-même. Pour les signaux locaux et hiéarchiques, il faut ajouter le chemin vers la page où se trouve le *label* (pour les *labels* hiérarchiques, il s'agit de la page où ils sont définis et non la page où ils sont utilisés). Le nom de ces signaux à la forme `<chemin><nom du label>` où `<chemin>` est de la forme `/<nom page 1>/<nom page 2>/[...]`. Le nom des page est celui utilisé en créant la page (ou le lien vers une page existante), mais n'est *pas* le nom du fichier utilisé. Le chemin vers la page principale, appelée `Root` (ou *Racine*) est simplement `/` (d'où le `/` nécessaire au point 1.). Pour les autres pages, il faut inclure le nom de chaque page qu'il faut traverser à partir de la page principale pour trouver le signal. Un chemin devrait toujours commencer et se terminer par une barre oblique (`/`).
+
 ### 3. L'option `Exclude from simulation`
+
+Il est parfois utile d'exclure certains composants de votre simulation, par exemple si vous voulez simuler une partie du schéma seulement pour accélérer la simulation ou si certains symboles n'ont pas de modèles SPICE et que vous ne pouvez donc pas les utiliser en simulation. Pour ce faire, il suffit de sélectionner les composants que vous voulez exclure, puis faire un clic droit et cocher `Attributes -> Exclude from Simulation`:
+
+<p align="center">
+<img alt="Option pour exclure les éléments sélectionnés de la simulation" src="https://github.com/user-attachments/assets/39132512-13a5-4651-8757-23b9eeeacadc" />
+</p>
+
+Vous pouvez aussi exclure des instructions texte de la simulation en ouvrant leurs *Properties* via un double-clic. L'option se situe juste en dessous de la boîte de texte:
+
+<p align="center">
+<img alt="Options du texte pour exclure de la simulation" src="https://github.com/user-attachments/assets/2d84729f-5b0d-4cad-93e7-22721a9169b9" />
+</p>
+
+Il n'est pas nécessaire d'exclure les textes informatifs si ceux-ci ne contiennent pas d'instructions SPICE, KiCad sera en mesure de les ignorer automatiquement.
 
 ### 4. Cacher des paramètres
 
-TODO: Organisation du schéma pour la simulation (*exclude from simulation* + incluant pour texte, pages, noms de signaux, cacher des paramètres, etc.)
+Afin d'alléger vos schémas, il peut être utile de cacher certains paramètres de vos modèles. Par exemple, il le texte mauve de la première capture d'écran n'est pas toujours nécessaire pour comprendre le circuit simulé. Il est possible de cacher ce texte en double-cliquant dessus puis en décochant `Visible`:
+
+<p align="center">
+<img alt="Option de visibilité des paramètres d'une source sinusoïdale" src="https://github.com/user-attachments/assets/257fb9f6-34c9-4821-a546-80296f11acc8" />
+</p>
+
+Il est toujours possible de modifier ces paramètres en allant directement dans les `Properties` de votre symbole (via un double-clic ou en appuyant sur `E`), car il s'agit en réalité d'un `Field` de ce dernier.
 
 # Fenêtre de simulation
 
@@ -241,3 +293,4 @@ KiCad utilise un logiciel de simulation open source nommé [`ngspice`](https://n
 - Vidéos expliquant l'outil de simulation sur YouTube (je ne les ai pas regardé, mais je mets le lien quand même): https://www.youtube.com/@holger8105
 - Tutoriels disponibles sur le site de `ngspice` (incluant certains portant sur l'intégration avec KiCad): https://ngspice.sourceforge.io/tutorials.html
 - Documentation de `ngspice` (plus avancé): https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml
+- Manuel `ngpsice` (plus avancé): https://nmg.gitlab.io/ngspice-manual/preface.html
