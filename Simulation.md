@@ -307,7 +307,21 @@ Il est possible de déplacer les curseurs directement dans le graphique ou en ch
 
 ## Mesures
 
-TODO: noter bug avec les mesures fantôme
+En faisant un clic droit sur un signal dans le tableau de signaux, vous avez accès à plusieurs mesures:
+
+<p align="center">
+<img alt="Mesures possible pour un signal" src="https://github.com/user-attachments/assets/490e59ca-22b0-4e4f-aae8-e91c17173cfd" />
+</p>
+
+Lorsque vous en sélectionnez une, elle apparaîtra dans le tableau des mesures en-dessous de celui des curseurs:
+
+<p align="center">
+<img alt="Tableau des mesures" src="https://github.com/user-attachments/assets/b236fc0d-1833-41d8-a9e9-1195d5a9537e" />
+</p>
+
+À noter que ces mesures s'effectuent sur toute la durée de la simulation visible dans le graphique. Pour limiter le temps pour la mesure, vous pouvez untiliser une instruction avec un texte tel que décrit précédemment. Les valeurs de ces instructions n'apparaîtront par contre pas dans le tableau des mesures, mais plutôt dans la console, tel que décrit plus bas.
+
+> **Note**: Il y a un *bug* avec les mesures après en avoir supprimé. Pour une raison mystérieuse, KiCad continue de demander à `ngpsice` de réaliser la mesure, même si elle n'apparaît plus dans le tableau. Si le signal mesuré est supprimé ou change de nom, une erreur apparaîtra alors dans la console. Elle peut être ignorée sans conséquence. Pour éviter cette erreur, il faut sauvegarder le *workbook* ou fermer, puis ré-ouvrir la fenêtre de simulation.
 
 ## Valeurs ajustables (*tuned values*)
 
